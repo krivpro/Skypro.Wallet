@@ -4,17 +4,11 @@ type ExpenseCategoryPickerProps = {
   options: ExpenseCategoryOption[]
   selectedLabel: string | null
   onSelect?: (option: ExpenseCategoryOption) => void
-  hasError?: boolean
 }
 
-export function ExpenseCategoryPicker({
-  options,
-  selectedLabel,
-  onSelect,
-  hasError,
-}: ExpenseCategoryPickerProps) {
+export function ExpenseCategoryPicker({ options, selectedLabel, onSelect }: ExpenseCategoryPickerProps) {
   return (
-    <div className={`category${hasError ? ' category_error' : ''}`}>
+    <div className="category">
       {options.map((c) => (
         <button
           key={c.label}

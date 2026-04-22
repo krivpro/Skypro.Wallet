@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { authErrorFieldCh } from '../shared/auth/authFieldCh'
 import { AUTH_FORM_ERROR_MESSAGE, isValidEmail } from '../shared/validation/messages'
+
+const PH_EMAIL = 'Эл. почта'
+const PH_PASSWORD = 'Пароль'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -44,30 +48,52 @@ export function LoginPage() {
           >
             <input
               type="text"
-              className="window__input-field__control"
-              placeholder="Эл. почта"
+              className={`window__input-field__control${emailError ? ' window__input-field__control--error-sized' : ''}`}
+              style={
+                emailError
+                  ? ({ ['--auth-ch' as string]: authErrorFieldCh(email, `${PH_EMAIL} *`) } as React.CSSProperties)
+                  : undefined
+              }
+              placeholder={emailError ? `${PH_EMAIL} *` : PH_EMAIL}
               value={email}
               onChange={(ev) => {
                 setEmail(ev.target.value)
                 clearFieldError('email')
               }}
             />
-            {emailError ? <span className="window__input-field__star">*</span> : null}
+            {emailError && email ? (
+              <>
+                {' '}
+                <span className="window__input-field__star">*</span>
+              </>
+            ) : null}
           </div>
           <div
             className={`window__input-field${passwordError ? ' window__input-field_error' : ''}`}
           >
             <input
               type="password"
-              className="window__input-field__control"
-              placeholder="Пароль"
+              className={`window__input-field__control${passwordError ? ' window__input-field__control--error-sized' : ''}`}
+              style={
+                passwordError
+                  ? ({
+                      ['--auth-ch' as string]: authErrorFieldCh(password, `${PH_PASSWORD} *`),
+                    } as React.CSSProperties)
+                  : undefined
+              }
+              placeholder={passwordError ? `${PH_PASSWORD} *` : PH_PASSWORD}
               value={password}
               onChange={(ev) => {
                 setPassword(ev.target.value)
                 clearFieldError('password')
               }}
             />
-            {passwordError ? <span className="window__input-field__star">*</span> : null}
+            {passwordError && password ? (
+              <>
+                {' '}
+                <span className="window__input-field__star">*</span>
+              </>
+            ) : null}
           </div>
           {showFormError ? <p className="auth-form__error">{AUTH_FORM_ERROR_MESSAGE}</p> : null}
           <button

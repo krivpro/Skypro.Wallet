@@ -85,7 +85,6 @@ export function ExpensesPage() {
             <ExpenseCategoryPicker
               options={EXPENSE_CATEGORY_OPTIONS}
               selectedLabel={selectedCategory?.label ?? null}
-              hasError={categoryError}
               onSelect={(c) => {
                 setSelectedCategory(c)
                 setCategoryError(false)
